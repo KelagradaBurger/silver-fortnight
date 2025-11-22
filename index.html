@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+<header class="header">
+    <div class="intro">
+        <h1>Welcome to My Portfolio</h1>
+        <p>Hi! I am Keanne and please explore my collection of artworks!</p>
+    </div>
+</header>
+
+<div class="gallery">
+        <img src="Front Cover.jpg" alt="Artwork 1">
+        <img src="fullpivture.jpeg" alt="Artwork 2">
+        <img src="BTRX.jpeg" alt="Artwork 3">
+        <img src="mikuteto.jpeg" alt="Artwork 4">
+        <img src="oc.jpeg" alt="Artwork 6">
+        <img src="Prototype.jpg" alt="Artwork 7">
+        <img src="Yelan.jpg" alt="Artwork 8">
+    </div>
+</div>
+
+<div class="modal" id="imageModal">
+    <span class="close-btn" id="closeModal">&times;</span>
+    <img id="modalImage" src="" alt="Fullscreen Image">
+</div>
+
+<button id="backToTop">↑ Top</button>
+
+<footer>
+<h1>Contact me!</h1>
+<a href="https://x.com/_kiyan009?s=20"> Twitter</a>
+<a href="https://www.facebook.com/share/184voD9sgU/"> Facebook </a>
+<a href="https://www.instagram.com/_kurou.009?igsh=dHB2djJqNWQyNmtx"> Instagram</a>
+<p>Email: keannemartinlagrada@gmail.com</p> <br>
+<p>More Artworks on: </p>
+<a href="https://www.pixiv.net/en/users/70297373"> Pixiv</a>
+</footer>
+
+<script>
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.gallery img').forEach(img => {
+        img.addEventListener('click', () => {
+            modal.classList.add('active');
+            modalImage.src = img.src;
+        });
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+    });
+
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        backToTop.style.display = window.scrollY > 200 ? 'block' : 'none';
+    });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
